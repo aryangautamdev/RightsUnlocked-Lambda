@@ -1,0 +1,43 @@
+// build.gradle
+
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // implementation 'com.amazonaws:aws-lambda-java-core:1.2.2'
+    implementation 'com.amazonaws:aws-lambda-java-events:3.11.0'
+    implementation 'com.google.code.gson:gson:2.8.8'
+    testImplementation 'junit:junit:4.13.2'
+       // AWS Lambda core
+    implementation 'com.amazonaws:aws-lambda-java-core:1.2.3'
+
+    // JWT and JWKS support
+    implementation 'com.auth0:java-jwt:4.4.0'
+    implementation 'com.auth0:jwks-rsa:0.22.0'
+
+    // Optional (for logging)
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+
+shadowJar {
+    archiveBaseName.set('LambdaAuthorizer')
+    archiveClassifier.set('')
+    archiveVersion.set('')
+    manifest {
+        attributes 'Main-Class': 'com.rightsunlocked.lambda.authorizer.LambdaCognitoAuthorizer'
+    }
+    minimize()
+}

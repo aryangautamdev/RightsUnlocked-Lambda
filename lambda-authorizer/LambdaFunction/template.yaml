@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Justice Hub - Youth Rights Lambda Only (SAM Compatible)
+
+Resources:
+  LambdaAuthorizer:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: LambdaCognitoAuthorizer
+      Runtime: java21
+      Handler: com.rightsunlocked.lambda.authorizer.LambdaCognitoAuthorizer::handleRequest
+      CodeUri: .  
+      MemorySize: 512
+      Timeout: 15
+      Role: arn:aws:iam::463308716855:role/rights-unlocked-YouthRightsFunctionRole-iPItoTrHZPmn
+
+Outputs:
+  LambdaFunctionName:
+    Description: Name of the deployed Lambda function
+    Value: !Ref LambdaAuthorizer

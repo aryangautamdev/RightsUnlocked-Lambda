@@ -1,0 +1,9 @@
+version = 0.1
+[default.deploy.parameters]
+confirm_changeset = true
+stack_name = "lambda-authorizer"
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+s3_prefix = "lambda-authorizer"
+region = "us-east-1"
+image_repositories = []
